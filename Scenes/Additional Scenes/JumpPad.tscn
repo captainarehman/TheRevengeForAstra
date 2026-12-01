@@ -1,0 +1,86 @@
+[gd_scene format=3 uid="uid://bftleybekqugq"]
+
+[ext_resource type="Script" uid="uid://bwkg7a2padyds" path="res://Scenes/Additional Scenes/jump_pad.gd" id="1_4ywe1"]
+[ext_resource type="Texture2D" uid="uid://4efrclwvfsc7" path="res://Assets/Levels/jumpPad.png" id="2_vislg"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_isul4"]
+atlas = ExtResource("2_vislg")
+region = Rect2(0, 16, 32, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_7ncen"]
+atlas = ExtResource("2_vislg")
+region = Rect2(32, 16, 32, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_o4l0l"]
+atlas = ExtResource("2_vislg")
+region = Rect2(64, 16, 32, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_gq5qx"]
+atlas = ExtResource("2_vislg")
+region = Rect2(96, 16, 32, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_5kj3w"]
+atlas = ExtResource("2_vislg")
+region = Rect2(128, 16, 32, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_8ihbu"]
+atlas = ExtResource("2_vislg")
+region = Rect2(160, 16, 32, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_3vyf0"]
+atlas = ExtResource("2_vislg")
+region = Rect2(192, 16, 32, 16)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_s7wsd"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_isul4")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_7ncen")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_o4l0l")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_gq5qx")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_5kj3w")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_8ihbu")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_3vyf0")
+}],
+"loop": 1,
+"name": &"JumpActivate",
+"speed": 7.0
+}]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_s7wsd"]
+size = Vector2(16, 1)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_s7rlf"]
+size = Vector2(32, 14)
+
+[node name="JumpPad" type="Node2D" unique_id=1665716031]
+script = ExtResource("1_4ywe1")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1320844785]
+sprite_frames = SubResource("SpriteFrames_s7wsd")
+animation = &"JumpActivate"
+
+[node name="Area2D" type="Area2D" parent="." unique_id=384961182]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D" unique_id=174131969]
+position = Vector2(0, -6.5)
+shape = SubResource("RectangleShape2D_s7wsd")
+
+[node name="StaticBody2D" type="StaticBody2D" parent="." unique_id=1002718962]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="StaticBody2D" unique_id=219959300]
+position = Vector2(0, 1)
+shape = SubResource("RectangleShape2D_s7rlf")
